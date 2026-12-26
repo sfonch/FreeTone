@@ -382,7 +382,7 @@ impl Roll {
         ui.add_space(9.);
         ui.horizontal(|ui| {
             ui.add_space(8.);
-            if bounds.width() >= 928. {
+            if bounds.width() >= 954. {
                 brand(ui);
             }
             divider(ui);
@@ -473,7 +473,7 @@ impl Roll {
             });
             ui.add_space(5.);
             clock(ui, if time.is_finite() { time } else { cursor });
-            ui.add_space((ui.available_width() - 349.).max(0.));
+            ui.add_space((ui.available_width() - 389.).max(0.));
             let dry = shared.bypass.load(Relaxed);
             if ui.add(button("Bypass", 66., dry.then_some(GOLD))).clicked() {
                 shared.bypass.store(!dry, Relaxed);
@@ -492,6 +492,13 @@ impl Roll {
                 self.follow = false;
             }
             zoom_control(ui, &mut self.zoom);
+            ui.painter().text(
+                pos2(bounds.right() - 12., ui.min_rect().center().y),
+                Align2::RIGHT_CENTER,
+                concat!("v", env!("CARGO_PKG_VERSION")),
+                FontId::proportional(13.),
+                DIM,
+            );
         });
 
         ui.add_space(14.);
@@ -1282,9 +1289,13 @@ fn editor_layout() {
             },
         );
         let mut keys = 0;
+        let mut version_visible = false;
         for shape in output.shapes {
             match shape.shape {
                 Shape::Text(t) => {
+                    if t.galley.text() == concat!("v", env!("CARGO_PKG_VERSION")) {
+                        version_visible = t.pos.x > width - 65. && t.pos.y < 40.;
+                    }
                     assert!(t.galley.text().is_ascii(), "{}", t.galley.text());
                     assert!(t.pos.x + t.galley.size().x <= width, "{}", t.galley.text());
                 }
@@ -1292,6 +1303,7 @@ fn editor_layout() {
                 _ => (),
             }
         }
+        assert!(version_visible);
         assert!(keys >= 9);
     }
 }

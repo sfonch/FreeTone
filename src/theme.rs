@@ -209,7 +209,7 @@ pub fn strip(ui: &mut Ui, label: &str, hint: &str, value: &mut u32, ms: bool, wi
 }
 
 pub fn zoom_control(ui: &mut Ui, z: &mut f32) {
-    let (r, response) = ui.allocate_exact_size(vec2(118., 29.), Sense::click_and_drag());
+    let (r, response) = ui.allocate_exact_size(vec2((ui.available_width() - 56.).clamp(68., 118.), 29.), Sense::click_and_drag());
     let response = response
         .on_hover_cursor(CursorIcon::ResizeHorizontal)
         .on_hover_text("Horizontal zoom. Double-click to reset");

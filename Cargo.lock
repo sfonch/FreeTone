@@ -696,7 +696,7 @@ checksum = "8878864ba14bb86e818a412bfd6f18f9eabd4ec0f008a28e8f7eb61db532fcf9"
 
 [[package]]
 name = "freetone"
-version = "0.4.3"
+version = "0.4.4"
 dependencies = [
  "crossbeam-queue",
  "egui",
